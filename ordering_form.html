@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.3.1/core.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+    <title>Croc-a-dilly's</title>
+    <style>
+        body {
+            background: url('https://images.launchbox-app.com//305c20d4-aa83-44af-bc00-e59cc29936ca.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .navbar {
+            background-color: #ff6600;
+        }
+
+        .navbar-brand {
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+        }
+
+        .navbar-nav .nav-link.active {
+            color: #ff6600;
+        }
+
+        .order-container {
+            background-color: rgba(255, 229, 198, 0.85);
+            border-radius: 15px;
+            box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .order-container h1, .order-container h3 {
+            color: #ff6600;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .food-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+
+        .menu-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-tag {
+            color: #ff6600;
+            font-weight: bold;
+        }
+
+        .form-check-input {
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background-color: #00ff4cd7;
+            color: #fff;
+            font-size: 1.5rem;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #00ff22ab;
+            transform: scale(1.05);
+        }
+
+        .d-grid {
+            margin-top: 30px;
+        }
+
+        .back-btn {
+            background-color: #ff6600;
+            color: #fff;
+            font-size: 1.2rem;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn:hover {
+            background-color: #00ff4cd7;
+        }
+
+        .order-summary {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+
+        .order-summary h3 {
+            color: #ff6600;
+        }
+
+        .order-output {
+            font-size: 1.2rem;
+            color: #ffffffaf;
+        }
+
+        .row {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-coffee me-2"></i><b>Croc-a-dilly's</b></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><b>Home</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="ordering_form.html">Order Now</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact_us.html"><b>Contact Us</b></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container py-5">
+        <div class="order-container p-4 mb-4">
+            <h1 class="text-warning mb-4 text-center"><b>Ordering System</b></h1>
+            
+            <div class="row">
+              
+                <div class="col-md-6">
+                    <h3 class="text-success mb-3">Menu:</h3>
+                    
+                    <div class="form-check menu-item">
+                        <img src="https://quichemygrits.com/wp-content/uploads/2020/08/Cherry-Crumble-Pie-8.jpeg" class="food-img" alt="Crumb-a-bomb">
+                        <div class="menu-text">
+                            <input class="form-check-input" type="checkbox" id="item1" value=150.00>
+                            <label class="form-check-label text-black" for="item1">Crumb-a-bomb</label>
+                            <div class="price-tag">₱150.00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check menu-item">
+                        <img src="https://images.squarespace-cdn.com/content/v1/568e8fe6b204d5cbecd5c77e/6f324d74-8d98-4c8d-960d-d85083b3b188/Matcha+Jelly-6947.jpg" class="food-img" alt="Gator Jigglin Fever">
+                        <div class="menu-text">
+                            <input class="form-check-input" type="checkbox" id="item2" value=79.99>
+                            <label class="form-check-label text-black" for="item2">Gator Jigglin Fever</label>
+                            <div class="price-tag">₱79.99</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check menu-item">
+                        <img src="https://www.healthylittlefoodies.com/wp-content/uploads/2017/06/fish-fingers-bowl-500x500.jpg" class="food-img" alt="Alligator Fingers">
+                        <div class="menu-text">
+                            <input class="form-check-input" type="checkbox" id="item3" value=50>
+                            <label class="form-check-label text-black" for="item3">Alligator Fingers</label>
+                            <div class="price-tag">₱50.00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check menu-item">
+                        <img src="https://westontable.com/cdn/shop/articles/Waldostone-Retro-Bloody-Mary-Cocktail-Weston-Table-16x9.jpg?v=1658860742" class="food-img" alt="Bloody Mary">
+                        <div class="menu-text">
+                            <input class="form-check-input" type="checkbox" id="item4" value=35>
+                            <label class="form-check-label text-black" for="item4">Bloody Mary</label>
+                            <div class="price-tag">₱35.00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check menu-item">
+                        <img src="https://i5.walmartimages.com/seo/Diet-Mountain-Dew-Citrus-Soda-Pop-20-fl-oz-Bottle_4dd8633c-7b9f-4391-95b2-9ffaa3eff4b0.ffebc0e7ee2e8ba4168a32b90cef1ddd.jpeg" class="food-img" alt="Mountain Dew">
+                        <div class="menu-text">
+                            <input class="form-check-input" type="checkbox" id="item5" value=20>
+                            <label class="form-check-label text-black" for="item5">Mountain Dew</label>
+                            <div class="price-tag">₱20.00</div>
+                        </div>
+                    </div>
+
+                    <div class="form-check menu-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThgxEzhLUfFRjHu5t1---ErYnHmcNXfQALIA&s" class="food-img" alt="Sparkling Water">
+                        <div class="menu-text">
+                            <input class="form-check-input" type="checkbox" id="item6" value=20>
+                            <label class="form-check-label text-black" for="item6">Sprite</label>
+                            <div class="price-tag">₱20.00</div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="col-md-6">
+                    <h3 class="text-success mb-3">Customer Details:</h3>
+                    <div class="mb-3">
+                        <label for="customer" class="form-label">Customer Name</label>
+                        <input type="text" class="form-control" id="customer" placeholder="Enter your name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <input type="text" class="form-control" id="address" placeholder="Enter your address">
+                    </div>
+                    <div class="mb-3">
+                        <label for="contact_number" class="form-label">Contact Number</label>
+                        <input type="text" class="form-control" id="contact_number" placeholder="Enter your contact number">
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 col-md-6 mx-auto mt-4">
+                <button class="btn btn-primary btn-lg" type="submit" py-click="create_order">Create Order</button>
+            </div>
+        </div>
+
+        <div class="order-summary p-4">
+            <h3 class="text-success mb-3">Order Summary:</h3>
+            <div id="order_output1" class="mb-2 text-warning"></div>
+            <div id="order_output2" class="mb-2 text-warning"></div>
+            <div id="order_output3" class="mb-2 text-warning"></div>
+            <div id="show" class="h4 text-black mt-3"></div>
+        </div>
+    </div>
+
+    <center>
+        <a href="index.html">
+            <button class="back-btn">
+                <i class="fas fa-arrow-left me-2"></i>Back to Home
+            </button>
+        </a>
+    </center>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="py" src="main2.py"></script>
+</body>
+</html>
